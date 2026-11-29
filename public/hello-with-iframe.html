@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello World with iframe</title>
+    <script src="https://cdn.twind.style" crossorigin></script>
+</head>
+<body class="bg-gradient-to-br from-purple-50 to-pink-100 min-h-screen p-4">
+    <div class="max-w-2xl mx-auto">
+        <div class="text-center mb-6">
+            <h1 class="text-3xl font-bold text-purple-600 mb-2">🌟 Hello World with iframe</h1>
+            <p class="text-gray-600">This same-origin page contains an iframe to an external site.</p>
+        </div>
+
+        <div class="bg-white rounded-lg shadow-md p-4 mb-4">
+            <h2 class="text-lg font-semibold mb-2 text-purple-600">Embedded External Site:</h2>
+            <p class="text-sm text-gray-600 mb-3">
+                The iframe below attempts to load https://paul.kinlan.me
+            </p>
+            <div class="border-2 border-dashed border-purple-300 p-2 rounded">
+                <iframe
+                    src="https://paul.kinlan.me"
+                    width="100%"
+                    height="200"
+                    class="border rounded"
+                    title="External site iframe (may be blocked by parent CSP)">
+                </iframe>
+            </div>
+        </div>
+
+        <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-3">
+            <h3 class="font-semibold text-yellow-800 text-sm mb-1">📝 Note:</h3>
+            <p class="text-yellow-700 text-sm">
+                This page has no CSP policy, so the external iframe below should load successfully.
+                When this page is embedded in an iframe on a parent page with CSP <code>frame-src 'self'</code>,
+                this page itself will load (same-origin), and this external iframe will also load (no CSP on this document).
+            </p>
+        </div>
+    </div>
+</body>
+</html>

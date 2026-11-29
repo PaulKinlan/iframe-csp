@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test 3 (srcdoc): CSP frame-src 'self' (Nested)</title>
+    <script src="https://cdn.twind.style" crossorigin></script>
+</head>
+<body class="bg-gray-100 min-h-screen py-8">
+    <div class="container mx-auto px-4 max-w-4xl">
+        <div class="mb-4">
+            <a href="/" class="text-blue-500 hover:text-blue-700">← Back to Home</a>
+        </div>
+
+        <h1 class="text-3xl font-bold mb-6 text-green-600">Test 3 (srcdoc): CSP frame-src 'self' (Nested)</h1>
+
+        <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+            <h2 class="text-xl font-semibold mb-3">CSP Header:</h2>
+            <code class="bg-gray-100 px-3 py-2 rounded block">Content-Security-Policy: frame-src 'self'</code>
+        </div>
+
+        <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+            <h2 class="text-xl font-semibold mb-3">Expected Results:</h2>
+            <ul class="text-gray-600 space-y-2">
+                <li>• <strong class="text-green-600">srcdoc iframe with nested external iframe:</strong> srcdoc content loads, but nested external iframe is blocked</li>
+                <li>• <strong class="text-red-600">Direct external iframe:</strong> Should be blocked with CSP violation</li>
+            </ul>
+        </div>
+
+        <div class="grid gap-6 md:grid-cols-2">
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-xl font-semibold mb-3 text-green-600">🔄 srcdoc with Nested iframe:</h2>
+                <div class="border-2 border-dashed border-green-300 p-4 rounded">
+                    <iframe
+                        srcdoc='<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello World with iframe (srcdoc)</title>
+    <script src="https://cdn.twind.style" crossorigin></script>
+</head>
+<body class="bg-gradient-to-br from-purple-50 to-pink-100 min-h-screen p-4">
+    <div class="max-w-2xl mx-auto">
+        <div class="text-center mb-6">
+            <h1 class="text-2xl font-bold text-purple-600 mb-2">🌟 Hello World with iframe (srcdoc)</h1>
+            <p class="text-gray-600 text-sm">This srcdoc content contains an iframe to an external site.</p>
+        </div>
+
+        <div class="bg-white rounded-lg shadow-md p-3 mb-4">
+            <h2 class="text-md font-semibold mb-2 text-purple-600">Embedded External Site:</h2>
+            <p class="text-xs text-gray-600 mb-2">
+                The iframe below attempts to load https://paul.kinlan.me
+            </p>
+            <div class="border-2 border-dashed border-purple-300 p-2 rounded">
+                <iframe
+                    src="https://paul.kinlan.me"
+                    width="100%"
+                    height="150"
+                    class="border rounded"
+                    title="External site iframe (should be blocked by parent CSP)">
+                </iframe>
+            </div>
+        </div>
+
+        <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-2">
+            <h3 class="font-semibold text-yellow-800 text-xs mb-1">📝 Note:</h3>
+            <p class="text-yellow-700 text-xs">
+                This srcdoc iframe inherits the parent CSP policy, so the external iframe above should be blocked.
+            </p>
+        </div>
+    </div>
+</body>
+</html>'
+                        width="100%"
+                        height="300"
+                        class="border rounded"
+                        title="srcdoc iframe containing external iframe">
+                    </iframe>
+                </div>
+                <p class="text-sm text-gray-500 mt-2">
+                    This srcdoc iframe loads, but the external iframe inside it should be blocked.
+                </p>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-xl font-semibold mb-3 text-red-600">❌ Direct External iframe:</h2>
+                <div class="border-2 border-dashed border-red-300 p-4 rounded">
+                    <iframe
+                        src="https://paul.kinlan.me"
+                        width="100%"
+                        height="300"
+                        class="border rounded"
+                        title="External site iframe (should be blocked)">
+                    </iframe>
+                </div>
+                <p class="text-sm text-gray-500 mt-2">
+                    This should be blocked by CSP and show an error in the console.
+                </p>
+            </div>
+        </div>
+
+        <div class="mt-6 bg-blue-50 border border-blue-200 rounded-lg p-4">
+            <h3 class="font-semibold text-blue-800 mb-2">🔍 Understanding srcdoc with CSP</h3>
+            <p class="text-blue-700">
+                The <code>srcdoc</code> attribute creates an inline document that inherits the parent's CSP policy.
+                Unlike same-origin iframes loaded via URL, srcdoc content is considered part of the parent document's origin
+                but still inherits CSP restrictions, so external iframes within srcdoc are blocked.
+            </p>
+        </div>
+    </div>
+</body>
+</html>

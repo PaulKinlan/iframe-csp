@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSP iframe Demo</title>
+    <script src="https://cdn.twind.style" crossorigin></script>
+</head>
+<body class="bg-gray-100 min-h-screen py-8">
+    <div class="container mx-auto px-4 max-w-4xl">
+        <h1 class="text-3xl font-bold text-center mb-8 text-gray-800">CSP iframe Demo</h1>
+
+        <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+            <p class="text-gray-600 mb-4">
+                This demo tests different Content Security Policy (CSP) <code class="bg-gray-100 px-2 py-1 rounded">frame-src</code> configurations:
+            </p>
+        </div>
+
+        <div class="grid gap-6 md:grid-cols-1">
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-xl font-semibold mb-3 text-red-600">Test 1: frame-src 'none'</h2>
+                <p class="text-gray-600 mb-4">Blocks all iframes. Attempts to embed https://paul.kinlan.me</p>
+                <a href="/test1" class="inline-block bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600 transition-colors">
+                    Run Test 1
+                </a>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-xl font-semibold mb-3 text-blue-600">Test 2: frame-src 'self'</h2>
+                <p class="text-gray-600 mb-4">Allows same-origin iframes only. Tests both same-origin and external embeds.</p>
+                <a href="/test2" class="inline-block bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition-colors">
+                    Run Test 2
+                </a>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-xl font-semibold mb-3 text-green-600">Test 3: frame-src 'self' (Nested)</h2>
+                <p class="text-gray-600 mb-4">Same as Test 2, but embeds a same-origin page that itself contains an iframe to an external site.</p>
+                <a href="/test3" class="inline-block bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600 transition-colors">
+                    Run Test 3
+                </a>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-xl font-semibold mb-3 text-purple-600">Test 3 (srcdoc): frame-src 'self'</h2>
+                <p class="text-gray-600 mb-4">Uses a <code>srcdoc</code> iframe containing an external iframe to test CSP inheritance.</p>
+                <a href="/test3-srcdoc" class="inline-block bg-purple-500 text-white px-4 py-2 rounded hover:bg-purple-600 transition-colors">
+                    Run Test 3 (srcdoc)
+                </a>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-xl font-semibold mb-3 text-orange-600">Test 3 (Nested srcdoc): Triple Nested</h2>
+                <p class="text-gray-600 mb-4">Embeds a same-origin iframe containing a <code>srcdoc</code> iframe that attempts an external iframe.</p>
+                <a href="/test3-nested-srcdoc" class="inline-block bg-orange-500 text-white px-4 py-2 rounded hover:bg-orange-600 transition-colors">
+                    Run Test 3 (Nested srcdoc)
+                </a>
+            </div>
+        </div>
+
+        <div class="mt-8 bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+            <h3 class="font-semibold text-yellow-800 mb-2">💡 What to expect:</h3>
+            <ul class="text-yellow-700 space-y-1">
+                <li>• <strong>Test 1:</strong> External iframe should be blocked (CSP violation)</li>
+                <li>• <strong>Test 2:</strong> Same-origin iframe works, external iframe blocked</li>
+                <li>• <strong>Test 3:</strong> Same-origin iframe works, and its own document has no CSP so its nested external iframe loads</li>
+                <li>• <strong>Test 3 (srcdoc):</strong> srcdoc iframe works, but its nested external iframe is blocked</li>
+                <li>• <strong>Test 3 (Nested srcdoc):</strong> Same-origin iframe works, srcdoc works, but triple-nested external iframe is blocked</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

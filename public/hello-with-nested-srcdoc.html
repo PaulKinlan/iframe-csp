@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello World with Nested srcdoc</title>
+    <script src="https://cdn.twind.style" crossorigin></script>
+</head>
+<body class="bg-gradient-to-br from-orange-50 to-yellow-100 min-h-screen p-4">
+    <div class="max-w-2xl mx-auto">
+        <div class="text-center mb-4">
+            <h1 class="text-2xl font-bold text-orange-600 mb-2">🌟 Hello World with Nested srcdoc</h1>
+            <p class="text-gray-600 text-sm">This same-origin page contains a srcdoc iframe with an external iframe inside it.</p>
+        </div>
+
+        <div class="bg-white rounded-lg shadow-md p-3 mb-4">
+            <h2 class="text-md font-semibold mb-2 text-orange-600">srcdoc iframe with External Site:</h2>
+            <p class="text-xs text-gray-600 mb-2">
+                The srcdoc iframe below contains an iframe that attempts to load https://paul.kinlan.me
+            </p>
+            <div class="border-2 border-dashed border-orange-300 p-2 rounded">
+                <iframe
+                    srcdoc='<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>srcdoc with External iframe</title>
+    <script src="https://cdn.twind.style" crossorigin></script>
+</head>
+<body class="bg-gradient-to-br from-pink-50 to-red-100 min-h-screen p-2">
+    <div class="max-w-xl mx-auto">
+        <div class="text-center mb-3">
+            <h1 class="text-lg font-bold text-pink-600 mb-1">🎯 srcdoc Content</h1>
+            <p class="text-gray-600 text-xs">This srcdoc contains an external iframe.</p>
+        </div>
+
+        <div class="bg-white rounded-lg shadow-sm p-2 mb-3">
+            <h2 class="text-sm font-semibold mb-1 text-pink-600">External iframe (Level 4):</h2>
+            <p class="text-xs text-gray-600 mb-1">
+                Attempting to load https://paul.kinlan.me
+            </p>
+            <div class="border border-dashed border-pink-300 p-1 rounded">
+                <iframe
+                    src="https://paul.kinlan.me"
+                    width="100%"
+                    height="120"
+                    class="border rounded text-xs"
+                    title="External site iframe (should be blocked by inherited CSP)">
+                </iframe>
+            </div>
+        </div>
+
+        <div class="bg-red-50 border border-red-200 rounded p-2">
+            <h3 class="font-semibold text-red-800 text-xs mb-1">🚫 Expected:</h3>
+            <p class="text-red-700 text-xs">
+                This external iframe should be blocked because srcdoc inherits the parent CSP policy.
+            </p>
+        </div>
+    </div>
+</body>
+</html>'
+                    width="100%"
+                    height="200"
+                    class="border rounded"
+                    title="srcdoc iframe containing external iframe">
+                </iframe>
+            </div>
+        </div>
+
+        <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-2">
+            <h3 class="font-semibold text-yellow-800 text-xs mb-1">📝 Note:</h3>
+            <p class="text-yellow-700 text-xs">
+                This page is loaded in a same-origin iframe. The srcdoc iframe above inherits this page's CSP policy,
+                so the external iframe within the srcdoc should be blocked.
+            </p>
+        </div>
+    </div>
+</body>
+</html>

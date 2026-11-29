@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test 3 (Nested srcdoc): CSP frame-src 'self' (Triple Nested)</title>
+    <script src="https://cdn.twind.style" crossorigin></script>
+</head>
+<body class="bg-gray-100 min-h-screen py-8">
+    <div class="container mx-auto px-4 max-w-4xl">
+        <div class="mb-4">
+            <a href="/" class="text-blue-500 hover:text-blue-700">← Back to Home</a>
+        </div>
+
+        <h1 class="text-3xl font-bold mb-6 text-orange-600">Test 3 (Nested srcdoc): CSP frame-src 'self' (Triple Nested)</h1>
+
+        <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+            <h2 class="text-xl font-semibold mb-3">CSP Header:</h2>
+            <code class="bg-gray-100 px-3 py-2 rounded block">Content-Security-Policy: frame-src 'self'</code>
+        </div>
+
+        <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+            <h2 class="text-xl font-semibold mb-3">Expected Results:</h2>
+            <ul class="text-gray-600 space-y-2">
+                <li>• <strong class="text-green-600">Same-origin iframe with nested srcdoc:</strong> Same-origin loads, srcdoc content loads</li>
+                <li>• <strong class="text-red-600">External iframe within srcdoc:</strong> Should be blocked with CSP violation (triple nested)</li>
+                <li>• <strong class="text-red-600">Direct external iframe:</strong> Should be blocked with CSP violation</li>
+            </ul>
+        </div>
+
+        <div class="bg-orange-50 border border-orange-200 rounded-lg p-4 mb-6">
+            <h3 class="font-semibold text-orange-800 mb-2">🔍 Triple Nesting Structure:</h3>
+            <div class="text-orange-700 text-sm space-y-1">
+                <p><strong>Level 1:</strong> Main page (CSP: frame-src 'self')</p>
+                <p><strong>Level 2:</strong> Same-origin iframe (/hello-with-nested-srcdoc)</p>
+                <p><strong>Level 3:</strong> srcdoc iframe within Level 2</p>
+                <p><strong>Level 4:</strong> External iframe (https://paul.kinlan.me) within Level 3 srcdoc</p>
+            </div>
+        </div>
+
+        <div class="grid gap-6 md:grid-cols-2">
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-xl font-semibold mb-3 text-green-600">🔄 Same-Origin with Nested srcdoc:</h2>
+                <div class="border-2 border-dashed border-green-300 p-4 rounded">
+                    <iframe
+                        src="/hello-with-nested-srcdoc"
+                        width="100%"
+                        height="350"
+                        class="border rounded"
+                        title="Same-origin iframe containing srcdoc with external iframe">
+                    </iframe>
+                </div>
+                <p class="text-sm text-gray-500 mt-2">
+                    This same-origin iframe loads and contains a srcdoc iframe, but the external iframe within the srcdoc should be blocked.
+                </p>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-xl font-semibold mb-3 text-red-600">❌ Direct External iframe:</h2>
+                <div class="border-2 border-dashed border-red-300 p-4 rounded">
+                    <iframe
+                        src="https://paul.kinlan.me"
+                        width="100%"
+                        height="350"
+                        class="border rounded"
+                        title="External site iframe (should be blocked)">
+                    </iframe>
+                </div>
+                <p class="text-sm text-gray-500 mt-2">
+                    This should be blocked by CSP and show an error in the console.
+                </p>
+            </div>
+        </div>
+
+        <div class="mt-6 bg-indigo-50 border border-indigo-200 rounded-lg p-4">
+            <h3 class="font-semibold text-indigo-800 mb-2">🔍 Understanding Triple-Nested CSP</h3>
+            <p class="text-indigo-700">
+                <code>/hello-with-nested-srcdoc</code> sets <code>frame-src 'self'</code>, which cascades into its
+                <code>srcdoc</code> iframe so external iframes inside the <code>srcdoc</code> are blocked.
+            </p>
+        </div>
+    </div>
+</body>
+</html>

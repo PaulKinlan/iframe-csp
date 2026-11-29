@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test 2: CSP frame-src 'self'</title>
+    <script src="https://cdn.twind.style" crossorigin></script>
+</head>
+<body class="bg-gray-100 min-h-screen py-8">
+    <div class="container mx-auto px-4 max-w-4xl">
+        <div class="mb-4">
+            <a href="/" class="text-blue-500 hover:text-blue-700">← Back to Home</a>
+        </div>
+
+        <h1 class="text-3xl font-bold mb-6 text-blue-600">Test 2: CSP frame-src 'self'</h1>
+
+        <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+            <h2 class="text-xl font-semibold mb-3">CSP Header:</h2>
+            <code class="bg-gray-100 px-3 py-2 rounded block">Content-Security-Policy: frame-src 'self'</code>
+        </div>
+
+        <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+            <h2 class="text-xl font-semibold mb-3">Expected Results:</h2>
+            <ul class="text-gray-600 space-y-2">
+                <li>• <strong class="text-green-600">Same-origin iframe:</strong> Should load successfully</li>
+                <li>• <strong class="text-red-600">External iframe:</strong> Should be blocked with CSP violation</li>
+            </ul>
+        </div>
+
+        <div class="grid gap-6 md:grid-cols-2">
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-xl font-semibold mb-3 text-green-600">✅ Same-Origin iframe (/hello):</h2>
+                <div class="border-2 border-dashed border-green-300 p-4 rounded">
+                    <iframe
+                        src="/hello"
+                        width="100%"
+                        height="200"
+                        class="border rounded"
+                        title="Same-origin iframe (should work)">
+                    </iframe>
+                </div>
+                <p class="text-sm text-gray-500 mt-2">
+                    This should load successfully since it's from the same origin.
+                </p>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-xl font-semibold mb-3 text-red-600">❌ External iframe:</h2>
+                <div class="border-2 border-dashed border-red-300 p-4 rounded">
+                    <iframe
+                        src="https://paul.kinlan.me"
+                        width="100%"
+                        height="200"
+                        class="border rounded"
+                        title="External site iframe (should be blocked)">
+                    </iframe>
+                </div>
+                <p class="text-sm text-gray-500 mt-2">
+                    This should be blocked by CSP and show an error in the console.
+                </p>
+            </div>
+        </div>
+
+        <div class="mt-6 bg-blue-50 border border-blue-200 rounded-lg p-4">
+            <h3 class="font-semibold text-blue-800 mb-2">🔍 Check the Console</h3>
+            <p class="text-blue-700">Open your browser's developer console (F12) to see any CSP violation errors for the external iframe.</p>
+        </div>
+    </div>
+</body>
+</html>
